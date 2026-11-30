@@ -64,3 +64,13 @@ __all__ += ["AlcanceAuditoria", "AprobacionAuditoria", "AsignacionAuditoria", "C
             "EjecucionAuditoria", "EncargoAuditoria", "EventoAuditoria", "EvidenciaHallazgo", "GrupoHallazgos", "HallazgoAuditoria",
             "InformeAuditoria", "ItemMuestra", "Materialidad", "MatrizRiesgo", "MuestraAuditoria", "PapelAuditoria", "PlanAccion",
             "ReglaAuditoria", "ResultadoRegla", "RevisionAuditoria", "VersionInforme", "VersionRegla"]
+from app.models.regularizacion import (AprobacionAjuste, AsientoAjuste, ConfirmacionExterna, Escenario,  # noqa: E402
+                                       EscenarioAsiento, EventoAjuste, EvidenciaAjuste, LineaAjuste, LineaPlantilla,
+                                       LoteAjustes, LoteExportacion, PeriodoAjuste, PlantillaAjuste, PlantillaExportacion,
+                                       ReglaAjuste, ResultadoSimulacion, ReversionAjuste, RevisionAjuste, SolicitudAjuste,
+                                       TipoAjuste, ValidacionAjuste, VersionAjuste)
+
+__all__ += ["AprobacionAjuste", "AsientoAjuste", "ConfirmacionExterna", "Escenario", "EscenarioAsiento", "EventoAjuste",
+            "EvidenciaAjuste", "LineaAjuste", "LineaPlantilla", "LoteAjustes", "LoteExportacion", "PeriodoAjuste",
+            "PlantillaAjuste", "PlantillaExportacion", "ReglaAjuste", "ResultadoSimulacion", "ReversionAjuste", "RevisionAjuste",
+            "SolicitudAjuste", "TipoAjuste", "ValidacionAjuste", "VersionAjuste"]

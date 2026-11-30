@@ -305,3 +305,10 @@ details.card > summary { cursor: pointer; }
 .form-q { align-items: end; margin: 8px 0; }
 .form-q > label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
 .form-q > label input:not([type=checkbox]), .form-q > label select, .form-q > label textarea { width: 100%; min-width: 0; }
+
+/* Fase 8 — editor de asientos y balance ajustado */
+.tabla-editor thead th { position: sticky; top: 0; z-index: 2; background: var(--panel, #fff); }
+.tabla-editor tfoot th { position: sticky; bottom: 0; z-index: 2; background: var(--panel, #fff); border-top: 2px solid #1f3a5f; }
+.tabla-editor input { padding: 4px 6px; font-size: 13px; min-width: 0; }
+.tabla-editor input.num { text-align: right; }
+tr.fila-ajuste td { background: #fff8e6; }

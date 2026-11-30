@@ -35,6 +35,15 @@ uvicorn app.main:app --reload
 
 Pruebas: `python -m pytest -q`
 
+### Recorrido de demostración — regularizaciones contables (fase 8)
+
+Con hallazgos confirmados en la auditoría (fase 7) o diferencias de conciliación (fase 6), abra **Regularizaciones contables →
+Dashboard** y traiga las solicitudes. Genere propuestas por motor (reclasificación, extorno, provisión, diferencia de cambio,
+depreciación, origen–destino, bancaria…) o en el **editor de asientos**, revíselas y apruébelas con separación de funciones,
+simule su impacto en el **simulador financiero** (balance ajustado, estados e indicadores), expórtelas al ERP y registre la
+confirmación de contabilización. `tests/test_regularizacion.py` cubre los 34 escenarios obligatorios con datos sintéticos;
+`scripts/benchmark_regularizacion.py` mide el volumen.
+
 ### Recorrido de demostración — auditor contable 360 (fase 7)
 
 Con la información de las fases anteriores importada, abra **Auditor contable 360 → Centro de ejecución**, cree un
@@ -103,6 +112,21 @@ en este orden (los maestros primero, porque las validaciones los usan):
 3. **Importar archivos** → los 3 estados de cuenta de `ejemplos/` y el libro mayor
    (el mismo Excel sirve para las tres subcuentas: se filtra por subcuenta).
 4. **Movimientos** → filtrar «Solo posibles duplicados» y resolver la fila repetida del BCP.
+
+## Fase 8 — generador inteligente de asientos de regularización
+
+Herramienta complementaria al ERP: no modifica los registros importados ni contabiliza en sistemas externos; exportar no es
+contabilizar. Manual completo en [`docs/MANUAL_REGULARIZACION.md`](docs/MANUAL_REGULARIZACION.md).
+
+| Área | Detalle |
+|---|---|
+| Integración | Hallazgos confirmados (fase 7), diferencias de conciliación (fase 6), anexos (fase 5), partidas (fase 4) y análisis (fase 3) → solicitudes clasificadas en 9 categorías, una por hecho económico |
+| Motores | Reclasificaciones, extornos (total, parcial, con reclasificación, programados), provisiones y devengos, gastos anticipados, diferencia de cambio, depreciación, deterioro, servicios en proceso, origen–destino, CxC/CxP, bancaria, planillas, tributaria, préstamos y NIC 8 |
+| Control | 18 validaciones (cuadre, cuentas del plan, periodo, TC con fuente, documentación, dimensiones, duplicidad…), 13 estados, separación de funciones, validación profesional y aprobación especializada, versiones inmutables con hash |
+| Plantillas | 18 plantillas multilínea con fórmulas seguras y versionado; cuentas solo del plan de la empresa |
+| Simulador | Escenarios, balance de comprobación ajustado, estados simulados, indicadores, vistas por dimensión y comparador |
+| ERP | Exportación Excel/CSV/TXT/JSON con plantillas referenciales no validadas por defecto; confirmación externa con comparación |
+| Rendimiento | 10 000 propuestas en 160 s sobre 500 000 movimientos; simulación de las 10 000 en 3,7 s |
 
 ## Fase 7 — auditor contable inteligente 360
 
@@ -218,9 +242,10 @@ app/
   anexos/      fase 5: catalogo, datos, constructores, generador, flujo, expresiones, render, comparar, exportar
   conciliacion/ fase 6: esquemas, catalogo, fuentes, motor, clasificar, servicio, consultas, disenador, exportar
   auditoria/   fase 7: base, reglas por módulo (r_*), estadistica, configurables, catalogo, riesgo, motor, servicio, papeles, informes, consultas
-migraciones/   Alembic (0001 fase 1 · 0002 fase 2 · 0003 fase 3 · 0004 fase 4 · 0005 fase 5 · 0006 fase 6 · 0007 fase 7)
-tests/         188 pruebas (incluye 16 de auditoría con los 28 escenarios obligatorios de la fase 7 y una de volumen)
-scripts/       benchmark_auditoria.py (rendimiento con datos sintéticos)
+  regularizacion/ fase 8: base, catalogo, plantillas, datos, validacion, motores_a/b, servicio, masivo, simulador, exportar, consultas
+migraciones/   Alembic (0001 fase 1 · 0002 fase 2 · 0003 fase 3 · 0004 fase 4 · 0005 fase 5 · 0006 fase 6 · 0007 fase 7 · 0008 fase 8)
+tests/         208 pruebas (incluye 20 de regularización con los 34 escenarios obligatorios de la fase 8)
+scripts/       benchmark_auditoria.py y benchmark_regularizacion.py (rendimiento con datos sintéticos)
 ```
 
 Importes en `Decimal` / `NUMERIC(18,2)`; nunca `float`.
@@ -246,8 +271,11 @@ Importes en `Decimal` / `NUMERIC(18,2)`; nunca `float`.
   Excel masivo no lleva logotipo.
 - Conciliaciones (fase 6): las programadas no se ejecutan solas (sin planificador); no se generan asientos de
   regularización (fase 8) ni se integra con SUNAT/SIRE; ver [`docs/MANUAL_CONCILIACIONES.md`](docs/MANUAL_CONCILIACIONES.md).
+- Regularizaciones (fase 8): las plantillas de exportación son referenciales y deben validarse con cada ERP; la confirmación se
+  registra o importa (sin conexión en línea); la clasificación financiera por defecto sigue el PCGE. Ver
+  [`docs/MANUAL_REGULARIZACION.md`](docs/MANUAL_REGULARIZACION.md).
 - Auditoría (fase 7): las reglas tributarias normativas se entregan sin norma ni tasas y pendientes de validación; las
   recurrentes se programan con un botón (sin planificador); con 1 M de movimientos la auditoría completa usa ≈ 5,3 GB
-  de memoria; no se generan asientos de regularización (fase 8). Ver [`docs/MANUAL_AUDITORIA.md`](docs/MANUAL_AUDITORIA.md).
+  de memoria; las propuestas de ajuste se gestionan en la fase 8. Ver [`docs/MANUAL_AUDITORIA.md`](docs/MANUAL_AUDITORIA.md).
 - Compensación (fase 4): no se generan asientos de regularización; las percepciones siempre van a
   revisión; con cientos de miles de partidas una página de consulta tarda algunos segundos.

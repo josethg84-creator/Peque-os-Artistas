@@ -195,11 +195,23 @@ Detalle y manual en [`MANUAL_AUDITORIA.md`](MANUAL_AUDITORIA.md).
 - Muestras reproducibles, papeles de trabajo, 6 informes de 16 secciones y 12 exportaciones Excel/PDF.
 - Volumen real: 100 000 / 500 000 / 1 000 000 movimientos en 19,8 / 107,5 / 214,2 s; incremental < 0,5 s.
 
-## Fase 8 — Asientos de regularización (pendiente de autorización)
+## Fase 8 — Generador inteligente de asientos de regularización ✅
 
-- Propuestas de asiento a partir de la bandeja de regularización de la auditoría (fase 7), de las incidencias
-  «pendientes de regularización» (fase 6) y de las
-  compensaciones (fase 4), siempre sujetas a aprobación.
+Detalle y manual en [`MANUAL_REGULARIZACION.md`](MANUAL_REGULARIZACION.md).
+
+- Migración 0008: 21 tablas `adjustment_*`, `simulation_*` y `external_posting_confirmations`, más `adjustment_periods`;
+  bitácora inmutable encadenada por hash.
+- Solicitudes desde las fases 3–7 (una por hecho económico) en 9 clasificaciones; las que no requieren asiento quedan con su
+  motivo y acción alternativa.
+- 16 motores especializados, 18 validaciones, 18 plantillas multilínea versionadas, flujo de 13 estados con separación de
+  funciones, versiones inmutables, reversiones y periodos cerrados con excepción autorizada.
+- Generación masiva por lotes, importación de asientos, simulador con escenarios y balance ajustado, exportación configurable
+  y confirmación de contabilización externa.
+- Volumen real: 10 000 propuestas en 160 s sobre 500 000 movimientos; simulación en 3,7 s.
+
+## Fase 9 (pendiente de autorización)
+
+- Alcance por definir; no se inicia sin autorización expresa.
 
 ## Fases posteriores
 
