@@ -222,7 +222,20 @@ omitidos y pendientes de revisión.
 `python scripts/benchmark_comparador.py CUENTAS MOVIMIENTOS` — dos fuentes por corrida; los tiempos incluyen leer, mapear y
 normalizar cada archivo y ejecutar la comparación completa (clasificación, validaciones, indicadores e incidencias).
 
-RESULTADOS_BENCHMARK
+| Volumen por fuente | Importación A | Importación B | Comparación | Re-ejecución sin cambios | Memoria máxima |
+|---|---|---|---|---|---|
+| 1 000 cuentas (balance) | 0,4 s | 0,4 s | 0,2 s | 0,01 s (reutilizada) | 103 MB |
+| 10 000 cuentas (balance) | 7,0 s | 6,8 s | 1,8 s | 0,01 s (reutilizada) | 174 MB |
+| 100 000 líneas de diario | 12,8 s | 13,5 s | 12,9 s | 0,01 s (reutilizada) | 1,1 GB |
+| 500 000 líneas de diario | 65,3 s | 63,7 s | 71,1 s | 0,01 s (reutilizada) | 5,1 GB |
+| 1 000 000 líneas de diario | 133,0 s | 132,3 s | 135,3 s | 0,02 s (reutilizada) | 10,1 GB |
+
+Resultados detectados correctamente en todas las corridas: 1 % de cuentas con diferencias en los balances (10 y 100); en los
+diarios, 0,5 % de documentos omitidos (250 / 1 250 / 2 500) además de los importes distintos. El tiempo crece de forma lineal
+(≈ 0,13 ms por línea importada y por línea comparada). Observaciones: la memoria también crece de forma lineal (≈ 10 KB por línea
+de las dos fuentes): con 1 000 000 de líneas por fuente se requieren ≈ 10 GB, por lo que en servidores pequeños conviene comparar
+por periodo. Las incidencias de documentos se generan para las 2 000 diferencias más materiales por ejecución (el resto sigue
+visible en los resultados de documentos). La prueba automática de 10 000 cuentas (escenario 34) forma parte de la suite.
 
 ## 10. Manual de usuario
 

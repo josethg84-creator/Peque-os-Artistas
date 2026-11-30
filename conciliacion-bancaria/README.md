@@ -139,7 +139,7 @@ no inventa cuentas ni equivalencias, no compensa diferencias y no genera asiento
 | Homologación | 1:1, 1:N (porcentaje o pendiente de asignación), N:1 y N:M justificada; aprobación por otro usuario, versiones y vigencia; sugerencias con nivel de confianza |
 | Resultados | Balance comparado por elemento, ocho columnas, validaciones, 13 clasificaciones con causa sugerida, movimientos (dividido, consolidado, omitido, duplicado), rastreo hasta la fila del archivo |
 | Gestión | Incidencias con 11 estados y separación de funciones, vínculo con hallazgos (fase 7) y solicitudes (fase 8), informes de 23 secciones en 7 versiones, Excel de 18 hojas |
-| Rendimiento | Ver el manual (benchmark con 1 000 y 10 000 cuentas y 100 000 / 500 000 / 1 000 000 movimientos) |
+| Rendimiento | 10 000 cuentas: importación 7 s por fuente y comparación 1,8 s; 1 000 000 de líneas por fuente: importación 133 s por fuente y comparación 135 s (≈ 10 GB de memoria); re-ejecución sin cambios < 0,1 s |
 
 ## Fase 8 — generador inteligente de asientos de regularización
 
