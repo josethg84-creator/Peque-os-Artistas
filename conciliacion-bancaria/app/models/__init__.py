@@ -74,3 +74,17 @@ __all__ += ["AprobacionAjuste", "AsientoAjuste", "ConfirmacionExterna", "Escenar
             "EvidenciaAjuste", "LineaAjuste", "LineaPlantilla", "LoteAjustes", "LoteExportacion", "PeriodoAjuste",
             "PlantillaAjuste", "PlantillaExportacion", "ReglaAjuste", "ResultadoSimulacion", "ReversionAjuste", "RevisionAjuste",
             "SolicitudAjuste", "TipoAjuste", "ValidacionAjuste", "VersionAjuste"]
+from app.models.comparador import (AprobacionHomologacion, ConfiguracionComparacion, ConjuntoHomologacion,  # noqa: E402
+                                   DiferenciaConfiguracion, EjecucionComparacion, EventoComparacion, EvidenciaComparacion,
+                                   FuenteComparacion, IncidenciaComparacion, InformeComparacion, PlanAccionComparacion,
+                                   ProyectoComparacion, ProyectoMigracion, ReglaDimension, ReglaHomologacion, ResultadoCuenta,
+                                   ResultadoDocumento, ResultadoMovimiento, ResultadoValidacionMigracion, RevisionComparacion,
+                                   SaldoFuente, SnapshotConfiguracion, ToleranciaComparacion, ValidacionMigracion, VersionFuente,
+                                   VersionHomologacion)
+
+__all__ += ["AprobacionHomologacion", "ConfiguracionComparacion", "ConjuntoHomologacion", "DiferenciaConfiguracion",
+            "EjecucionComparacion", "EventoComparacion", "EvidenciaComparacion", "FuenteComparacion", "IncidenciaComparacion",
+            "InformeComparacion", "PlanAccionComparacion", "ProyectoComparacion", "ProyectoMigracion", "ReglaDimension",
+            "ReglaHomologacion", "ResultadoCuenta", "ResultadoDocumento", "ResultadoMovimiento", "ResultadoValidacionMigracion",
+            "RevisionComparacion", "SaldoFuente", "SnapshotConfiguracion", "ToleranciaComparacion", "ValidacionMigracion",
+            "VersionFuente", "VersionHomologacion"]

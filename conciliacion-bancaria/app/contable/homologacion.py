@@ -197,7 +197,7 @@ def extraer(tipo: str, filas: list[list], inicio: int, mapeo: dict[str, int], op
     ex = Extraccion()
     tdef = tipo_def(tipo)
     lineas = tipo in ("DIARIO", "MAYOR", "SALDOS_INICIALES")
-    clave_principal = {"DIARIO": "cuenta", "MAYOR": "cuenta", "SALDOS_INICIALES": "cuenta", "BALANCE": "cuenta",
+    clave_principal = {"DIARIO": "cuenta", "MAYOR": "cuenta", "SALDOS_INICIALES": "cuenta", "BALANCE": "cuenta", "COMP_BALANCE": "cuenta",
                        "PLAN_CUENTAS": "cuenta", "CENTROS_COSTO": "centro_costo", "TIPOS_CAMBIO": "fecha",
                        "CLIENTES": "documento_tercero", "PROVEEDORES": "documento_tercero"}.get(tipo, "numero_documento")
     totales_generales: list[tuple] = []
@@ -219,7 +219,7 @@ def extraer(tipo: str, filas: list[list], inicio: int, mapeo: dict[str, int], op
         es_total, es_general = _es_total(textos_fila)
         principal = valor_texto(crudos.get(clave_principal))
         # Fila con solo importes, sin cuenta ni textos (subtotal sin rótulo, típico de algunos reportes)
-        solo_importes = (lineas or tipo == "BALANCE") and es_vacio(principal) \
+        solo_importes = (lineas or tipo in ("BALANCE", "COMP_BALANCE")) and es_vacio(principal) \
             and not any(re.search(r"[A-Za-z]", t) for t in textos_fila) \
             and all(es_vacio(crudos.get(c)) for c in ("fecha_contable", "numero_asiento") if c in crudos)
         if solo_importes or (es_total and (es_vacio(principal) or RE_TOTAL.search(normalizar_texto(principal))

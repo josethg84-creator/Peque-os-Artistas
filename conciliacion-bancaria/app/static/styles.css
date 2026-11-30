@@ -312,3 +312,27 @@ details.card > summary { cursor: pointer; }
 .tabla-editor input { padding: 4px 6px; font-size: 13px; min-width: 0; }
 .tabla-editor input.num { text-align: right; }
 tr.fila-ajuste td { background: #fff8e6; }
+
+/* ---- Fase 9: comparador contable 360 ---- */
+.pasos-cz { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.paso-cz { border: 1px solid var(--line); background: var(--card); color: inherit; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.paso-cz b { margin-right: 4px; }
+.paso-cz.hecho { opacity: .75; }
+.paso-cz.activo { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.fuente-cz { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.alto-cz { max-height: 62vh; overflow: auto; }
+.congelada-cz thead th { position: sticky; top: 0; z-index: 2; background: var(--card); }
+.congelada-cz .col-fija { position: sticky; left: 0; z-index: 1; background: var(--card); min-width: 200px; }
+.congelada-cz thead .col-fija { z-index: 3; }
+.grupo-cz td { background: var(--bg) !important; cursor: pointer; }
+.grupo-cz.cerrado b::first-letter { color: var(--muted); }
+.cz-fila { cursor: pointer; }
+.dif-cz { font-weight: 600; color: var(--err); }
+.migas-cz { margin: 0 0 10px; font-size: 13px; }
+.pre-cz { max-height: 180px; overflow: auto; font-size: 11px; white-space: pre-wrap; }
+.congelada-cz { background: var(--card); }
+.congelada-cz td { white-space: nowrap; }
+.congelada-cz td:last-child { white-space: normal; min-width: 260px; }
+.ctx-bar label.check { flex-direction: row; }
+.ctx-bar label.check input { width: auto; min-width: 0; }
+#modal-cuerpo .form-grid label > input, #modal-cuerpo .form-grid label > select { min-width: 0; max-width: 100%; box-sizing: border-box; }

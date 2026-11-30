@@ -7,13 +7,16 @@ conciliación bancaria de la **cuenta 10**.
 
 > Módulo independiente dentro de este repositorio. No comparte código con la app Flutter.
 
-**Estado: fases 1 a 6 completadas.** Plan en [`docs/PLAN.md`](docs/PLAN.md) · validaciones de
+**Estado: fases 1 a 9 completadas.** Plan en [`docs/PLAN.md`](docs/PLAN.md) · validaciones de
 importación en [`docs/VALIDACIONES.md`](docs/VALIDACIONES.md) · reglas de análisis en
 [`docs/REGLAS_ANALISIS.md`](docs/REGLAS_ANALISIS.md) · **manual de uso del análisis** en
 [`docs/MANUAL_ANALISIS.md`](docs/MANUAL_ANALISIS.md) · **manual de compensación de partidas** en
 [`docs/MANUAL_COMPENSACION.md`](docs/MANUAL_COMPENSACION.md) · **manual de anexos contables** en
 [`docs/MANUAL_ANEXOS.md`](docs/MANUAL_ANEXOS.md) · **manual de conciliaciones** en
-[`docs/MANUAL_CONCILIACIONES.md`](docs/MANUAL_CONCILIACIONES.md).
+[`docs/MANUAL_CONCILIACIONES.md`](docs/MANUAL_CONCILIACIONES.md) · **auditoría** en
+[`docs/MANUAL_AUDITORIA.md`](docs/MANUAL_AUDITORIA.md) · **regularizaciones** en
+[`docs/MANUAL_REGULARIZACION.md`](docs/MANUAL_REGULARIZACION.md) · **comparador contable y migraciones** en
+[`docs/MANUAL_COMPARADOR.md`](docs/MANUAL_COMPARADOR.md).
 
 ## Puesta en marcha
 
@@ -34,6 +37,16 @@ uvicorn app.main:app --reload
   automáticamente en la revisión 0001 y se actualiza sin perder datos.
 
 Pruebas: `python -m pytest -q`
+
+### Recorrido de demostración — comparador contable y migraciones ERP (fase 9)
+
+Abra **Comparador contable 360 → Nueva comparación**, elija la plantilla «SAP vs Proficont (referencial)» o un tipo (balances,
+periodos, movimientos, saldos iniciales, origen y destino…), importe el balance de cada sistema con el asistente (vista previa y
+mapeo) o tómelo de los datos ya cargados, apruebe las equivalencias en el **editor de homologaciones** y ejecute. Revise el
+balance comparado agrupado por elemento, las ocho columnas, los movimientos y documentos, rastree una diferencia hasta la fila del
+archivo en el **explorador**, gestione las **incidencias** (confirmación, subsanación, verificación con una nueva ejecución) y
+genere el informe PDF o el Excel de 18 hojas. `tests/test_comparador.py` cubre los 35 escenarios obligatorios con datos
+sintéticos; `scripts/benchmark_comparador.py` mide el volumen.
 
 ### Recorrido de demostración — regularizaciones contables (fase 8)
 
@@ -112,6 +125,21 @@ en este orden (los maestros primero, porque las validaciones los usan):
 3. **Importar archivos** → los 3 estados de cuenta de `ejemplos/` y el libro mayor
    (el mismo Excel sirve para las tres subcuentas: se filtra por subcuenta).
 4. **Movimientos** → filtrar «Solo posibles duplicados» y resolver la fila repetida del BCP.
+
+## Fase 9 — comparador inteligente de balances contables y migraciones ERP
+
+Documento de apoyo: no constituye un dictamen ni garantiza la integridad de una migración; no modifica los balances originales,
+no inventa cuentas ni equivalencias, no compensa diferencias y no genera asientos. Manual completo en
+[`docs/MANUAL_COMPARADOR.md`](docs/MANUAL_COMPARADOR.md).
+
+| Área | Detalle |
+|---|---|
+| Comparaciones | ERP vs ERP, balances, periodos, ejercicios, planes, anexos, movimientos, parametrizaciones, origen–destino, ajustes (fase 8), saldos iniciales, centros de costo, servicios en proceso y auditoría de migración |
+| Importación | XLSX/XLS/CSV/TXT/JSON con vista previa, mapeo y plantillas por sistema; original conservado con hash; fuentes del sistema (fases 2, 3 y 8) |
+| Homologación | 1:1, 1:N (porcentaje o pendiente de asignación), N:1 y N:M justificada; aprobación por otro usuario, versiones y vigencia; sugerencias con nivel de confianza |
+| Resultados | Balance comparado por elemento, ocho columnas, validaciones, 13 clasificaciones con causa sugerida, movimientos (dividido, consolidado, omitido, duplicado), rastreo hasta la fila del archivo |
+| Gestión | Incidencias con 11 estados y separación de funciones, vínculo con hallazgos (fase 7) y solicitudes (fase 8), informes de 23 secciones en 7 versiones, Excel de 18 hojas |
+| Rendimiento | Ver el manual (benchmark con 1 000 y 10 000 cuentas y 100 000 / 500 000 / 1 000 000 movimientos) |
 
 ## Fase 8 — generador inteligente de asientos de regularización
 
@@ -243,9 +271,10 @@ app/
   conciliacion/ fase 6: esquemas, catalogo, fuentes, motor, clasificar, servicio, consultas, disenador, exportar
   auditoria/   fase 7: base, reglas por módulo (r_*), estadistica, configurables, catalogo, riesgo, motor, servicio, papeles, informes, consultas
   regularizacion/ fase 8: base, catalogo, plantillas, datos, validacion, motores_a/b, servicio, masivo, simulador, exportar, consultas
-migraciones/   Alembic (0001 fase 1 · 0002 fase 2 · 0003 fase 3 · 0004 fase 4 · 0005 fase 5 · 0006 fase 6 · 0007 fase 7 · 0008 fase 8)
-tests/         208 pruebas (incluye 20 de regularización con los 34 escenarios obligatorios de la fase 8)
-scripts/       benchmark_auditoria.py y benchmark_regularizacion.py (rendimiento con datos sintéticos)
+  comparador/  fase 9: base, fuentes, homologacion, sugerencias, clasificar, motor, movimientos, analisis, especializados, parametrizacion, migracion, incidencias, informes, proyectos, consultas
+migraciones/   Alembic (0001 fase 1 · 0002 fase 2 · 0003 fase 3 · 0004 fase 4 · 0005 fase 5 · 0006 fase 6 · 0007 fase 7 · 0008 fase 8 · 0009 fase 9)
+tests/         228 pruebas (incluye 20 del comparador con los 35 escenarios obligatorios de la fase 9)
+scripts/       benchmark_auditoria.py, benchmark_regularizacion.py y benchmark_comparador.py (rendimiento con datos sintéticos)
 ```
 
 Importes en `Decimal` / `NUMERIC(18,2)`; nunca `float`.
@@ -271,6 +300,9 @@ Importes en `Decimal` / `NUMERIC(18,2)`; nunca `float`.
   Excel masivo no lleva logotipo.
 - Conciliaciones (fase 6): las programadas no se ejecutan solas (sin planificador); no se generan asientos de
   regularización (fase 8) ni se integra con SUNAT/SIRE; ver [`docs/MANUAL_CONCILIACIONES.md`](docs/MANUAL_CONCILIACIONES.md).
+- Comparador (fase 9): la plantilla SAP vs Proficont es referencial (sin integración nativa con ningún ERP); con solo balances
+  resumidos el rastreo se detiene en la cuenta; la vinculación por fecha cercana queda sugerida. Ver
+  [`docs/MANUAL_COMPARADOR.md`](docs/MANUAL_COMPARADOR.md).
 - Regularizaciones (fase 8): las plantillas de exportación son referenciales y deben validarse con cada ERP; la confirmación se
   registra o importa (sin conexión en línea); la clasificación financiera por defecto sigue el PCGE. Ver
   [`docs/MANUAL_REGULARIZACION.md`](docs/MANUAL_REGULARIZACION.md).

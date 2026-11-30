@@ -209,7 +209,20 @@ Detalle y manual en [`MANUAL_REGULARIZACION.md`](MANUAL_REGULARIZACION.md).
   y confirmación de contabilización externa.
 - Volumen real: 10 000 propuestas en 160 s sobre 500 000 movimientos; simulación en 3,7 s.
 
-## Fase 9 (pendiente de autorización)
+## Fase 9 — Comparador inteligente de balances contables y migraciones ERP ✅
+
+Detalle y manual en [`MANUAL_COMPARADOR.md`](MANUAL_COMPARADOR.md).
+
+- Migración 0009: 26 tablas `comparison_*`, `account_mapping_*`, `dimension_mapping_rules`, `migration_*` y
+  `configuration_*`; bitácora inmutable encadenada por hash; rol `CONSULTOR_ERP`.
+- 14 tipos de comparación, asistente de 7 pasos retomable, plantillas reutilizables (SAP vs Proficont referencial), importación
+  con vista previa y mapeo, normalización (ceros a la izquierda, saldo inicial nunca sumado dos veces, cuentas título).
+- Homologación 1:1 / 1:N / N:1 / N:M con aprobación, versiones y sugerencias por confianza; sin duplicar importes.
+- 13 clasificaciones con causa sugerida, validaciones del balance de ocho columnas, indicadores con fórmula, comparación de
+  movimientos y documentos, rastreo hasta la fila del archivo, análisis horizontal y vertical.
+- Incidencias con 11 estados y verificación por nueva ejecución, informes de 23 secciones en 7 versiones y Excel de 18 hojas.
+
+## Fase 10 (pendiente de autorización)
 
 - Alcance por definir; no se inicia sin autorización expresa.
 

@@ -21,6 +21,10 @@ SISTEMAS_ORIGEN = {
     "STARSOFT": "Starsoft",
     "PROFICONT": "Proficont",
     "CONCAR": "CONCAR",
+    "SISCONT": "SISCONT",
+    "ODOO": "Odoo",
+    "DYNAMICS": "Microsoft Dynamics",
+    "ORACLE": "Oracle",
     "PERSONALIZADO": "Sistema personalizado",
 }
 
